@@ -1,0 +1,81 @@
+### 1. Create a new user (the first request)
+# Response will contain the new user's ID
+POST http://localhost:8000/api/v1/users
+Content-Type: application/json
+
+{
+    "username": "testuser",
+    "password": "strongpassword123"
+}
+
+### 2. Authenticate the new user
+# Response will contain the same user ID
+POST http://localhost:8000/api/v1/authenticate
+Content-Type: application/json
+
+{
+    "username": "testuser",
+    "password": "strongpassword123"
+}
+
+### 3. Create a new role
+# Response will contain the new role's ID
+POST http://localhost:8000/api/v1/roles
+Content-Type: application/json
+
+{
+    "name": "editor"
+}
+
+### 4. Create a new permission
+# Response will contain the new permission's ID
+POST http://localhost:8000/api/v1/permissions
+Content-Type: application/json
+
+{
+    "name": "document:edit",
+    "description": "Allows editing of documents."
+}
+
+### 5. Assign the permission to the role
+# Note: You'll need to manually paste the UUIDs from the previous requests here.
+# Replace <editor_role_id_from_step_3> with the actual UUID.
+POST http://localhost:8000/api/v1/roles/<editor_role_id_from_step_3>/permissions
+Content-Type: application/json
+
+{
+    "permission_name": "document:edit",
+    "granted": true
+}
+
+### 6. Assign the role to the user
+# Note: You'll need to manually paste the UUIDs from the previous requests here.
+# Replace <testuser_id_from_step_1> and <editor_role_id_from_step_3> with the actual UUIDs.
+POST http://localhost:8000/api/v1/users/<testuser_id_from_step_1>/roles
+Content-Type: application/json
+
+{
+    "user_id": "<editor_role_id_from_step_3>"
+}
+
+### 7. Check if the user has the permission
+# The response should be {"has_permission": true}
+# Replace <testuser_id_from_step_1> with the actual UUID.
+POST http://localhost:8000/api/v1/check-permission
+Content-Type: application/json
+
+{
+    "user_id": "<testuser_id_from_step_1>",
+    "permission_name": "document:edit"
+}
+
+### 8. Check for a non-existent permission
+# The response should be {"has_permission": false}
+# Replace <testuser_id_from_step_1> with the actual UUID.
+POST http://localhost:8000/api/v1/check-permission
+Content-Type: application/json
+
+{
+    "user_id": "<testuser_id_from_step_1>",
+    "permission_name": "non-existent-permission"
+}

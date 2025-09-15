@@ -1,0 +1,22 @@
+[package]
+name = "ifm_core"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+reqwest = { version = "0.11", optional = true, features = ["json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rand = "0.9.0"
+actix-web = { version = "4.9", optional = true }
+jsonwebtoken = { version = "9.3", optional = true }
+flate2 = { version = "1.0", optional = true }
+base64 = {version = "0.22", optional = true }
+
+[features]
+default = ["google", "github", "linkedin"]
+google = ["reqwest"]
+github = ["reqwest"]
+facebook = ["reqwest"]
+linkedin = ["reqwest", "jsonwebtoken", "flate2", "base64"]
+actix = ["actix-web"]
